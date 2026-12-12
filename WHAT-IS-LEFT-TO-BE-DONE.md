@@ -16,7 +16,7 @@ This document provides a comprehensive inventory of completed milestones, in-pro
 | **Phase 4: Validation & v0.1.0 GitHub Release** | Windows CI, terminal ANSI verification, production captures, v0.1.0 tag & release | **Complete** | [v0.1.0 GitHub Release](https://github.com/JustinReyes28/sourcespool/releases/tag/v0.1.0) published. |
 | **Phase 5: Owner Posting Kit** | v0.1.0 captions, 7 PNG renders, 30s video, posting-kit ZIP | **Complete** (kit delivered) | Actual social posting is owner's responsibility. |
 | **Phase 5.5: Easy Installation & npm Release** | Distributable CLI package, `%LOCALAPPDATA%` managed tools, zero-source launch (`npx sourcespool`), Node 22+ support | **Complete (Published & Verified)** | [npm sourcespool@0.2.1](https://www.npmjs.com/package/sourcespool) & [GitHub Release v0.2.1](https://github.com/JustinReyes28/sourcespool/releases/tag/v0.2.1) are live. |
-| **Phase 6: Android APK Support** | Standalone arm64 APK, Jetpack Compose UI, Room DB, background download engine, Windows interchange | **In Progress (Milestone 6.1 blocked)** | Fix 5 4 KB-aligned WebP libs in FFmpeg and verify APK on physical `arm64-v8a` phone. |
+| **Phase 6: Android APK Support** | Standalone arm64 APK, Jetpack Compose UI, Room DB, background download engine, Windows interchange | **In Progress (Milestone 6.1 device test pending)** | Sideload `app-debug.apk` on physical `arm64-v8a` phone (16 KB & `DT_NEEDED` blockers resolved). |
 
 ---
 
@@ -62,15 +62,15 @@ This document provides a comprehensive inventory of completed milestones, in-pro
 ### 3.2 Phase 6: Android APK Support (Major Upcoming Phase)
 
 *Plan Reference: [PLAN-06-Android-Support.md](PLAN-06-Android-Support.md) · Evidence: [docs/android-milestone-6.1.md](docs/android-milestone-6.1.md)*  
-*Status: **In Progress — Milestone 6.1 Engine Spike Built & Audited (Incomplete: blocked on FFmpeg 16 KB alignment & physical device proof)***
+*Status: **In Progress — Static/16 KB/Linker Gates Passing (`audit-apk.py --strict` exit 0); Pending Physical `arm64-v8a` Phone Verification***
 
 Phase 6 delivers an installable, standalone phone app saving video/audio references with offline search and Windows metadata interchange.
 
 #### Milestone 6.1 — Engine Proof & Dependency Selection
-- [x] Choose the Android yt-dlp/Python + FFmpeg engine (`youtubedl-android 0.18.1` Gradle project scaffolded, 13 JVM unit tests passing, `arm64-v8a` debug APK built at `79,774,009` bytes).
+- [x] Choose the Android yt-dlp/Python + FFmpeg engine (`youtubedl-android 0.18.1` Gradle project scaffolded, 13 JVM unit tests passing, `arm64-v8a` debug APK built at `79,983,389` bytes).
 - [x] Resolve GPL-3.0 licensing, notices, and corresponding-source obligations separately (`android/LICENSE`, `android/THIRD-PARTY-NOTICES.md`; Windows CLI remains MIT).
 - [x] Verify JavaScript runtime & EJS packaging (`libqjs.so` QuickJS present and 16 KB-aligned; `yt-dlp 2025.11.12` bundles `yt_dlp_ejs`).
-- [ ] Fix 16 KB page-size alignment on `arm64-v8a` (audit found `252/257` ELFs aligned, but 5 WebP libraries inside `libffmpeg.zip.so` — `libsharpyuv.so`, `libwebp.so`, `libwebpdecoder.so`, `libwebpdemux.so`, `libwebpmux.so` — are `0x1000`-aligned and linked by `libavcodec.so.61`; see [`docs/android-milestone-6.1-audit.json`](docs/android-milestone-6.1-audit.json)).
+- [x] Verify 16 KB page-size compatibility & dynamic linker resolution on `arm64-v8a` (rebuilt `libwebp 1.6.0` with NDK `27.3.13750724` and `-Wl,-z,max-page-size=16384`, bundled `libc++_shared.so` into `libffmpeg.zip.so`, removed 9 broken orphan libs; `audit-apk.py --strict` passes with `247/247` ELFs at `0x4000`, `missingNeededCount = 0`, and `53`/`49` nested symlinks preserved — [`docs/android-milestone-6.1-audit.json`](docs/android-milestone-6.1-audit.json)).
 - [ ] Prove inspection, download, audio/video merge, hashing, and clean cancellation on a physical `arm64-v8a` Android 10+ phone.
 
 #### Milestone 6.2 — Native Library & Android Sharing

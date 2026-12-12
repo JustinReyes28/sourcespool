@@ -59,8 +59,9 @@ def is_zip_bytes(data: bytes) -> bool:
     return data[:4] == ZIP_MAGIC
 
 
-def extract_zip_preserving_links(zip_bytes: bytes, dest_dir: Path) -> list[str]:
+def extract_zip_preserving_links(zip_bytes: bytes, dest_dir: Path) -> tuple[list[str], set[str]]:
     names: list[str] = []
+    symlinks: set[str] = set()
     with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
         for info in zf.infolist():
             if info.is_dir():
@@ -76,11 +77,12 @@ def extract_zip_preserving_links(zip_bytes: bytes, dest_dir: Path) -> list[str]:
                 if target.exists() or target.is_symlink():
                     target.unlink()
                 os.symlink(link_target, target)
+                symlinks.add(info.filename)
             else:
                 data = zf.read(info.filename)
                 target.write_bytes(data)
             names.append(info.filename)
-    return names
+    return names, symlinks
 
 
 def inspect_elf(path: Path) -> dict:
@@ -192,6 +194,7 @@ def audit_apk(apk_path: Path) -> dict:
     elf_records = []
     ytdlp_info = {"present": False}
     uses_legacy_extract_check = []
+    nested_symlinks: dict[str, set[str]] = {}
 
     with tempfile.TemporaryDirectory(prefix="sourcespool-apk-audit-") as tmp:
         tmp_dir = Path(tmp)
@@ -234,7 +237,8 @@ def audit_apk(apk_path: Path) -> dict:
                     if is_zip_bytes(raw):
                         nested_dir = tmp_dir / "nested" / rel_name
                         nested_dir.mkdir(parents=True, exist_ok=True)
-                        nested_names = extract_zip_preserving_links(raw, nested_dir)
+                        nested_names, symlinks = extract_zip_preserving_links(raw, nested_dir)
+                        nested_symlinks[rel_name] = symlinks
                         for n in nested_names:
                             base = Path(n).name
                             if ".so" in base:
@@ -306,6 +310,20 @@ def audit_apk(apk_path: Path) -> dict:
         (rec for rec in elf_records if rec["container"] == "apk/lib/arm64-v8a" and rec["path"] == "libqjs.so"),
         None,
     )
+    ffmpeg_libcxx_record = next(
+        (
+            rec
+            for rec in elf_records
+            if rec["container"] == "libffmpeg.zip.so" and rec["path"] == "usr/lib/libc++_shared.so"
+        ),
+        None,
+    )
+
+    symlink_counts = {k: len(v) for k, v in sorted(nested_symlinks.items())}
+    ffmpeg_symlinks = nested_symlinks.get("libffmpeg.zip.so", set())
+    avcodec_symlink_preserved = "usr/lib/libavcodec.so.61" in ffmpeg_symlinks
+    key_symlinks_preserved = bool(ffmpeg_symlinks) and avcodec_symlink_preserved
+    ffmpeg_libcxx_ok = ffmpeg_libcxx_record is not None and ffmpeg_libcxx_record["passed16Kb"]
 
     arm64_uncompressed_bytes = sum(e["uncompressedBytes"] for e in arm64_entries)
     blockers = []
@@ -316,6 +334,14 @@ def audit_apk(apk_path: Path) -> dict:
     if missing_needed:
         blockers.append(
             f"{len(missing_needed)} ELF binaries declare missing DT_NEEDED shared libraries"
+        )
+    if not ffmpeg_libcxx_ok:
+        blockers.append(
+            "libffmpeg.zip.so does not contain a 16 KB-aligned usr/lib/libc++_shared.so"
+        )
+    if not key_symlinks_preserved:
+        blockers.append(
+            "Nested zip symlinks (including usr/lib/libavcodec.so.61 in libffmpeg.zip.so) are not preserved"
         )
     if qjs_record is None:
         blockers.append("QuickJS runtime libqjs.so is missing from lib/arm64-v8a")
@@ -333,6 +359,17 @@ def audit_apk(apk_path: Path) -> dict:
             "present": qjs_record is not None,
             "passed16Kb": qjs_record["passed16Kb"] if qjs_record else False,
             "minAlignHex": qjs_record["minAlignHex"] if qjs_record else None,
+        },
+        "ffmpegSelfContainedLibcxx": {
+            "present": ffmpeg_libcxx_record is not None,
+            "passed16Kb": ffmpeg_libcxx_record["passed16Kb"] if ffmpeg_libcxx_record else False,
+            "minAlignHex": ffmpeg_libcxx_record["minAlignHex"] if ffmpeg_libcxx_record else None,
+        },
+        "symlinkCounts": symlink_counts,
+        "keySymlinksPreserved": {
+            "libffmpegZipHasSymlinks": bool(ffmpeg_symlinks),
+            "libavcodecSo61Symlink": avcodec_symlink_preserved,
+            "passed": key_symlinks_preserved,
         },
         "ytDlpZipapp": ytdlp_info,
         "elfBinaryCount": len(elf_records),
@@ -373,6 +410,15 @@ def main() -> int:
     print(
         f"QuickJS libqjs.so: present={report['quickJs']['present']}, "
         f"16KB-OK={report['quickJs']['passed16Kb']} ({report['quickJs']['minAlignHex']})"
+    )
+    print(
+        f"libffmpeg.zip.so libc++_shared.so: present={report['ffmpegSelfContainedLibcxx']['present']}, "
+        f"16KB-OK={report['ffmpegSelfContainedLibcxx']['passed16Kb']} "
+        f"({report['ffmpegSelfContainedLibcxx']['minAlignHex']})"
+    )
+    print(
+        f"Nested symlinks: {report['symlinkCounts']}, "
+        f"keySymlinksPreserved={report['keySymlinksPreserved']['passed']}"
     )
     print(
         f"yt-dlp zipapp: version={report['ytDlpZipapp'].get('version')}, "

@@ -48,9 +48,40 @@ android {
     }
 }
 
+val upstreamFfmpegAar by configurations.creating { isTransitive = false }
+val upstreamLibraryAar by configurations.creating { isTransitive = false }
+
+val patchedFfmpegAar = layout.buildDirectory.file("patched-deps/ffmpeg-0.18.1-16kb.aar")
+
+val patchFfmpegAar = tasks.register<Exec>("patchFfmpegAar") {
+    val patchScript = rootProject.file("scripts/patch-ffmpeg-aar.py")
+    val patchDir = rootProject.file("native-patches/arm64-v8a")
+    inputs.files(upstreamFfmpegAar, upstreamLibraryAar)
+    inputs.file(patchScript)
+    inputs.dir(patchDir)
+    outputs.file(patchedFfmpegAar)
+
+    val pythonBin = if (System.getProperty("os.name").lowercase().contains("windows")) "python" else "python3"
+    doFirst {
+        val outFile = patchedFfmpegAar.get().asFile
+        outFile.parentFile.mkdirs()
+        commandLine(
+            pythonBin,
+            patchScript.absolutePath,
+            "--ffmpeg-aar", upstreamFfmpegAar.singleFile.absolutePath,
+            "--library-aar", upstreamLibraryAar.singleFile.absolutePath,
+            "--patch-dir", patchDir.absolutePath,
+            "--out", outFile.absolutePath,
+        )
+    }
+}
+
 dependencies {
+    upstreamFfmpegAar("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1@aar")
+    upstreamLibraryAar("io.github.junkfood02.youtubedl-android:library:0.18.1@aar")
+
     implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
-    implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")
+    implementation(files(patchedFfmpegAar) { builtBy(patchFfmpegAar) })
 
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.9.3")

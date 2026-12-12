@@ -1,11 +1,11 @@
 {
   "apkPath": "android/app/build/outputs/apk/debug/app-debug.apk",
-  "apkBytes": 79774009,
-  "apkSha256": "f547d9b41850dec5e91b686bda346464b0146141dfa2b477cd2bc0b8df27808e",
+  "apkBytes": 79983389,
+  "apkSha256": "22b998603de0e84a63157bcfc17ff5ab13e1062a9b6ad7303a2f1529db978033",
   "abisFound": [
     "arm64-v8a"
   ],
-  "arm64UncompressedBytes": 51412203,
+  "arm64UncompressedBytes": 51621907,
   "arm64Entries": [
     {
       "name": "libandroidx.graphics.path.so",
@@ -23,9 +23,9 @@
     },
     {
       "name": "libffmpeg.zip.so",
-      "compressedBytes": 35445213,
-      "uncompressedBytes": 35624931,
-      "sha256": "4664a895283f9f31786be39b0c484c1f96631f02c7c7f9c70a4a4a2da324a092",
+      "compressedBytes": 35654592,
+      "uncompressedBytes": 35834635,
+      "sha256": "4acabcbc1b3d559640394f22f795fe38158fd25307ec9660a8007d0384378122",
       "isZipArchive": true
     },
     {
@@ -62,6 +62,20 @@
     "passed16Kb": true,
     "minAlignHex": "0x4000"
   },
+  "ffmpegSelfContainedLibcxx": {
+    "present": true,
+    "passed16Kb": true,
+    "minAlignHex": "0x4000"
+  },
+  "symlinkCounts": {
+    "libffmpeg.zip.so": 53,
+    "libpython.zip.so": 49
+  },
+  "keySymlinksPreserved": {
+    "libffmpegZipHasSymlinks": true,
+    "libavcodecSo61Symlink": true,
+    "passed": true
+  },
   "ytDlpZipapp": {
     "present": true,
     "bytes": 3170726,
@@ -79,110 +93,11 @@
     "hasEjsSupport": true,
     "ejsFileCount": 7
   },
-  "elfBinaryCount": 257,
-  "elf16KbPassedCount": 252,
-  "elf16KbFailedCount": 5,
-  "failing16Kb": [
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libsharpyuv.so",
-      "minAlignHex": "0x1000",
-      "minAlignBytes": 4096
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libwebp.so",
-      "minAlignHex": "0x1000",
-      "minAlignBytes": 4096
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libwebpdecoder.so",
-      "minAlignHex": "0x1000",
-      "minAlignBytes": 4096
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libwebpdemux.so",
-      "minAlignHex": "0x1000",
-      "minAlignBytes": 4096
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libwebpmux.so",
-      "minAlignHex": "0x1000",
-      "minAlignBytes": 4096
-    }
-  ],
-  "missingNeededCount": 9,
-  "missingNeeded": [
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libgnutls-dane.so",
-      "missingLibs": [
-        "libunbound.so"
-      ]
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libharfbuzz-cairo.so",
-      "missingLibs": [
-        "libcairo.so.2"
-      ]
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libv4l/plugins/libv4l-mplane.so",
-      "missingLibs": [
-        "libandroid-execinfo.so"
-      ]
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libv4l/v4l1compat.so",
-      "missingLibs": [
-        "libandroid-execinfo.so"
-      ]
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libv4l/v4l2convert.so",
-      "missingLibs": [
-        "libandroid-execinfo.so"
-      ]
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libv4l1.so",
-      "missingLibs": [
-        "libandroid-execinfo.so"
-      ]
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libv4l2.so",
-      "missingLibs": [
-        "libandroid-execinfo.so"
-      ]
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libv4l2rds.so",
-      "missingLibs": [
-        "libandroid-execinfo.so"
-      ]
-    },
-    {
-      "container": "libffmpeg.zip.so",
-      "path": "usr/lib/libv4lconvert.so",
-      "missingLibs": [
-        "libjpeg.so.8",
-        "libandroid-execinfo.so"
-      ]
-    }
-  ],
-  "blockers": [
-    "5 ELF binaries fail 16 KB page-size alignment (0x4000)",
-    "9 ELF binaries declare missing DT_NEEDED shared libraries"
-  ]
+  "elfBinaryCount": 247,
+  "elf16KbPassedCount": 247,
+  "elf16KbFailedCount": 0,
+  "failing16Kb": [],
+  "missingNeededCount": 0,
+  "missingNeeded": [],
+  "blockers": []
 }

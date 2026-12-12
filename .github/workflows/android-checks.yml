@@ -36,7 +36,7 @@ jobs:
           ./gradlew --no-daemon testDebugUnitTest assembleDebug
       - name: Audit built APK (16 KB ELF alignment, DT_NEEDED, QuickJS, yt-dlp EJS)
         run: |
-          python3 android/scripts/audit-apk.py android/app/build/outputs/apk/debug/app-debug.apk --json-out android-audit.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 android/scripts/audit-apk.py android/app/build/outputs/apk/debug/app-debug.apk --json-out android-audit.json --strict | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Upload debug APK and audit report
         if: always()
         uses: actions/upload-artifact@v4
