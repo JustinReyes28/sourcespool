@@ -1,0 +1,95 @@
+{
+  "library": "libwebp",
+  "version": "1.6.0",
+  "license": "BSD-3-Clause",
+  "sourceUrl": "https://github.com/webmproject/libwebp/archive/refs/tags/v1.6.0.tar.gz",
+  "tarballSha256": "93a852c2b3efafee3723efd4636de855b46f9fe1efddd607e1f42f60fc8f2136",
+  "abi": "arm64-v8a",
+  "androidPlatform": "android-29",
+  "ndkVersion": "27.3.13750724",
+  "linkerFlags": "-Wl,-z,max-page-size=16384",
+  "verifiedLibavcodecSymbols": [
+    "WebPAnimEncoderAdd",
+    "WebPAnimEncoderAssemble",
+    "WebPAnimEncoderDelete",
+    "WebPAnimEncoderNewInternal",
+    "WebPAnimEncoderOptionsInitInternal",
+    "WebPCleanupTransparentArea",
+    "WebPConfigInitInternal",
+    "WebPEncode",
+    "WebPFree",
+    "WebPMemoryWrite",
+    "WebPMemoryWriterClear",
+    "WebPMemoryWriterInit",
+    "WebPPictureFree",
+    "WebPPictureInitInternal",
+    "WebPValidateConfig"
+  ],
+  "files": [
+    {
+      "name": "libsharpyuv.so",
+      "bytes": 20472,
+      "sha256": "9d1a82a945cbff80130485211809758b17155dd241f80a63f610e04313f303cf",
+      "soname": "libsharpyuv.so",
+      "needed": [
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "minAlignHex": "0x4000"
+    },
+    {
+      "name": "libwebp.so",
+      "bytes": 453304,
+      "sha256": "6570c45946da5f71f6f85301c1a23572ae2e18a7c9b8dce00338be077a344fd0",
+      "soname": "libwebp.so",
+      "needed": [
+        "libsharpyuv.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "minAlignHex": "0x4000"
+    },
+    {
+      "name": "libwebpdecoder.so",
+      "bytes": 233560,
+      "sha256": "af8284898116dc6563d3bb77df70ec857a8ecae70b737416f0e07fb3de076338",
+      "soname": "libwebpdecoder.so",
+      "needed": [
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "minAlignHex": "0x4000"
+    },
+    {
+      "name": "libwebpdemux.so",
+      "bytes": 14128,
+      "sha256": "438911777540665b825bfb589870f5d5d438fedcbc1f3dc9898b8202dc014eb4",
+      "soname": "libwebpdemux.so",
+      "needed": [
+        "libwebp.so",
+        "libsharpyuv.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "minAlignHex": "0x4000"
+    },
+    {
+      "name": "libwebpmux.so",
+      "bytes": 40248,
+      "sha256": "0ca8d04b68a3c1fd6cb6f306245893abb0293bbc89cf3fbfeedde3bec4642283",
+      "soname": "libwebpmux.so",
+      "needed": [
+        "libwebp.so",
+        "libsharpyuv.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "minAlignHex": "0x4000"
+    }
+  ]
+}

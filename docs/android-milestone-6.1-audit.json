@@ -1,0 +1,103 @@
+{
+  "apkPath": "android/app/build/outputs/apk/debug/app-debug.apk",
+  "apkBytes": 79983389,
+  "apkSha256": "22b998603de0e84a63157bcfc17ff5ab13e1062a9b6ad7303a2f1529db978033",
+  "abisFound": [
+    "arm64-v8a"
+  ],
+  "arm64UncompressedBytes": 51621907,
+  "arm64Entries": [
+    {
+      "name": "libandroidx.graphics.path.so",
+      "compressedBytes": 4584,
+      "uncompressedBytes": 10096,
+      "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "isZipArchive": false
+    },
+    {
+      "name": "libffmpeg.so",
+      "compressedBytes": 150835,
+      "uncompressedBytes": 317120,
+      "sha256": "1b8d5c371ea79e6e7a1930b31f2ad6a2731e48d75ceddc9c36dffda6e0092401",
+      "isZipArchive": false
+    },
+    {
+      "name": "libffmpeg.zip.so",
+      "compressedBytes": 35654592,
+      "uncompressedBytes": 35834635,
+      "sha256": "4acabcbc1b3d559640394f22f795fe38158fd25307ec9660a8007d0384378122",
+      "isZipArchive": true
+    },
+    {
+      "name": "libffprobe.so",
+      "compressedBytes": 86815,
+      "uncompressedBytes": 233664,
+      "sha256": "a4d4a6d1562aa87934e99ee1a43f8090ec1040659cedb667d6edf3aa08408c5e",
+      "isZipArchive": false
+    },
+    {
+      "name": "libpython.so",
+      "compressedBytes": 1690,
+      "uncompressedBytes": 4384,
+      "sha256": "58ba29cfc5a6d88281c07b2b480fb1d8cce1b78f280b002347f792cfd9cf5901",
+      "isZipArchive": false
+    },
+    {
+      "name": "libpython.zip.so",
+      "compressedBytes": 14056980,
+      "uncompressedBytes": 14305904,
+      "sha256": "7edecb6c9bd3a94456168d44911d8aea9f917bedef90c320a29500d92ac3eb62",
+      "isZipArchive": true
+    },
+    {
+      "name": "libqjs.so",
+      "compressedBytes": 467132,
+      "uncompressedBytes": 916104,
+      "sha256": "a0fe160a8cd76eec34132f945664856e96687d701e3b1ff28dff44ea1fad13bc",
+      "isZipArchive": false
+    }
+  ],
+  "quickJs": {
+    "present": true,
+    "passed16Kb": true,
+    "minAlignHex": "0x4000"
+  },
+  "ffmpegSelfContainedLibcxx": {
+    "present": true,
+    "passed16Kb": true,
+    "minAlignHex": "0x4000"
+  },
+  "symlinkCounts": {
+    "libffmpeg.zip.so": 53,
+    "libpython.zip.so": 49
+  },
+  "keySymlinksPreserved": {
+    "libffmpegZipHasSymlinks": true,
+    "libavcodecSo61Symlink": true,
+    "passed": true
+  },
+  "ytDlpZipapp": {
+    "present": true,
+    "bytes": 3170726,
+    "sha256": "89a0d9058ea9018e380b7771898ff46e393a1986dcd13fef331693c87ce1fca4",
+    "version": "2025.11.12",
+    "ejsFiles": [
+      "yt_dlp/extractor/youtube/jsc/_builtin/ejs.py",
+      "yt_dlp_ejs/__init__.py",
+      "yt_dlp_ejs/_version.py",
+      "yt_dlp_ejs/yt/__init__.py",
+      "yt_dlp_ejs/yt/solver/__init__.py",
+      "yt_dlp_ejs/yt/solver/core.min.js",
+      "yt_dlp_ejs/yt/solver/lib.min.js"
+    ],
+    "hasEjsSupport": true,
+    "ejsFileCount": 7
+  },
+  "elfBinaryCount": 247,
+  "elf16KbPassedCount": 247,
+  "elf16KbFailedCount": 0,
+  "failing16Kb": [],
+  "missingNeededCount": 0,
+  "missingNeeded": [],
+  "blockers": []
+}

@@ -4,7 +4,7 @@ Captions and workflow assets for the npm release. This kit highlights SourceSpoo
 
 Verified on 18 October 2026: v0.2.1 is available on npm, hosted verification passed, PR #5 and PR #8 are merged, and the GitHub release is published. The captions announce npm availability, online media download support, and library workflow features; social posting stays with the owner. [Installation evidence](https://github.com/JustinReyes28/sourcespool/blob/main/docs/installation-phase-5.5.md).
 
-[Download the posting-kit ZIP](sourcespool-v0.2.0-posting-kit.zip).
+[Download the posting-kit ZIP](sourcespool-v0.2.1-posting-kit.zip).
 
 ## Captions
 
@@ -30,7 +30,7 @@ For one image, use note search. For a short sequence, attach context, saved, sea
 
 The [30-second video](../demo/sourcespool-demo.mp4) is also included in the ZIP.
 
-These are annotated renders of captured production Ink text using an original local sample. Five-second video holds are editorial timing. The assets demonstrate the library workflow; first-run installation and external-site compatibility require separate evidence. [Capture details](../demo/README.md).
+These are annotated renders of captured production Ink text using an original local sample, recorded on v0.2.0 (18 October 2026) and reused for v0.2.1 (which only relaxed the Node startup version guard). Five-second video holds are editorial timing. The assets demonstrate the library workflow; first-run installation and external-site compatibility require separate evidence. [Capture details](../demo/README.md).
 
 ## Links and credit
 
@@ -38,4 +38,4 @@ These are annotated renders of captured production Ink text using an original lo
 
 SourceSpool is MIT licensed. External tools and dependencies retain their own licenses. [Yoinks](https://github.com/pablostanley/yoinks) inspired the terminal concept; SourceSpool's application code, workflow, copy, sample media and captures are original.
 
-The [v0.1.0 ZIP](sourcespool-v0.1.0-posting-kit.zip) and [earlier preparation drafts](https://github.com/JustinReyes28/sourcespool/blob/main/docs/launch-kit/draft-v0.2.0/README.md) are historical copies. Use the captions and assets linked above for the current kit.
+The [v0.1.0 ZIP](sourcespool-v0.1.0-posting-kit.zip), [v0.2.0 ZIP](sourcespool-v0.2.0-posting-kit.zip) and [earlier preparation drafts](https://github.com/JustinReyes28/sourcespool/blob/main/docs/launch-kit/draft-v0.2.0/README.md) are historical copies. Use the captions and assets linked above for the current kit.

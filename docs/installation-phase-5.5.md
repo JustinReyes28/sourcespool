@@ -2,6 +2,8 @@
 
 Status: implementation, local qualification, stable npm publication and final hosted verification complete. [PR #5](https://github.com/JustinReyes28/sourcespool/pull/5) merged on 18 October 2026 at 09:11:42 UTC; the GitHub v0.2.0 release is not yet published. [Structured evidence](installation-phase-5.5.json) records the exact scope and artifact digest.
 
+> **Subsequent update:** [PR #8](https://github.com/JustinReyes28/sourcespool/pull/8) subsequently released `v0.2.1` (Node 22+ compatibility) to [npm](https://www.npmjs.com/package/sourcespool) and [GitHub Releases](https://github.com/JustinReyes28/sourcespool/releases/tag/v0.2.1), and the `v0.2.1` posting kit (`sourcespool-v0.2.1-posting-kit.zip`) was refreshed and delivered. The historical 18 October `0.2.0` qualification body below is preserved unchanged.
+
 ## Local Windows qualification
 
 Windows 11 x64 build 26200, Node 24.19.0 and npm 11.6.2. Required type/build/gallery checks and all 35 behavior/setup tests passed. All six original-media, merge, process-cancellation and forced-crash integration cases passed. The installed-package smoke test also saved and hashed an original loopback sample, found its note, kept a duplicate, exported metadata and merged separate audio/video streams.

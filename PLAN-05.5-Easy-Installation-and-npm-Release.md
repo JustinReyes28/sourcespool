@@ -140,7 +140,9 @@ Acceptance: updated README, posting-kit guide, all four caption files and a chec
 - [x] First-run, diagnostics, update/uninstall and existing-library flows qualified.
 - [x] Existing npm/tool downloads reused and verified; offline/local-artifact checks, hosted fresh-download checks and the local cellular-transfer record complete.
 - [x] Installed-artifact CI, real Windows terminal checks and installation evidence complete.
-- [ ] Stable npm publication and clean registry installations verified; GitHub/README links updated.
-- [ ] Release documentation, posting-kit guide, all four social captions and a checked versioned ZIP updated and delivered to the owner.
+- [x] Stable npm publication and clean registry installations verified; GitHub/README links updated.
+- [x] Release documentation, posting-kit guide, all four social captions and a checked versioned ZIP updated and delivered to the owner.
 
 Phase 5.5 ends with a verified public npm release, a usable first-run experience, documented reuse of downloads and cellular usage, and refreshed documentation/social posting files delivered to the owner. Writing this plan does not implement the package, download tools, authenticate to npm or publish a release. Those remain execution work; any owner-only credential or authentication step is handled when actually needed. Phase 5 remains complete, and Phase 6 remains planned.
+
+*Update (12 December 2026):* `sourcespool@0.2.1` is published on npm, `v0.2.1` is published on GitHub Releases, and `docs/launch-kit/sourcespool-v0.2.1-posting-kit.zip` is built and delivered with updated v0.2.1 captions.

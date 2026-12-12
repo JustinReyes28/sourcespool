@@ -2,12 +2,13 @@ import argparse, hashlib, json, posixpath, re, struct, zipfile
 from pathlib import Path
 parser = argparse.ArgumentParser()
 parser.add_argument('--release', action='store_true')
+parser.add_argument('--allow-reused-capture', action='store_true')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 version = json.loads((root/'package.json').read_text(encoding='utf-8'))['version']
 kit = root/'docs/launch-kit'
 recording = json.loads((root/'docs/demo/frames.json').read_text(encoding='utf-8'))
-if args.release:
+if args.release and not args.allow_reused_capture:
     assert recording['version'] == version, 'Recapture the demo for the current app version first'
 source = kit if args.release else kit/f'draft-v{version}'
 label = '' if args.release else '-draft'
@@ -19,7 +20,7 @@ for name in ['README.md','general.txt','reddit.txt','x.txt','linkedin.txt']:
         data = data.decode('utf-8').replace('](../../demo/','](../demo/').replace('](../sourcespool-v0.1.0-posting-kit.zip)','](https://github.com/JustinReyes28/sourcespool/raw/refs/heads/main/docs/launch-kit/sourcespool-v0.1.0-posting-kit.zip)').encode('utf-8')
     if name == 'README.md' and args.release:
         text = data.decode('utf-8')
-        for archive_version in ['0.1.0', version]:
+        for archive_version in sorted({'0.1.0', '0.2.0', version}):
             filename = f'sourcespool-v{archive_version}-posting-kit.zip'
             text = text.replace(f']({filename})', f'](https://github.com/JustinReyes28/sourcespool/raw/refs/heads/main/docs/launch-kit/{filename})')
         data = text.encode('utf-8')
@@ -28,7 +29,8 @@ for file in (root/'docs/demo').iterdir():
     if file.is_file() and file.suffix != '.zip': entries[file.relative_to(root).as_posix()] = file.read_bytes()
 for name in ['LICENSE', 'CONTRIBUTING.md', 'docs/installation.md', 'docs/tool-provenance.md']:
     entries[name] = (root/name).read_bytes()
-entries['README.txt'] = (f'SourceSpool v{version} posting kit'+(' — ARCHIVED CAPTION DRAFTS' if not args.release else '')+f"\nStart with docs/launch-kit/README.md. Workflow captures: v{recording['version']} development checkout, {recording['recordedAt']}. The owner publishes independently.\n").encode('utf-8')
+reused_note = f' (reused for v{version})' if recording['version'] != version else ''
+entries['README.txt'] = (f'SourceSpool v{version} posting kit'+(' — ARCHIVED CAPTION DRAFTS' if not args.release else '')+f"\nStart with docs/launch-kit/README.md. Workflow captures: v{recording['version']} development checkout, {recording['recordedAt']}{reused_note}. The owner publishes independently.\n").encode('utf-8')
 assert len([name for name in entries if name.endswith('.png')]) == 7
 for name, data in entries.items():
     if name.endswith('.png'):

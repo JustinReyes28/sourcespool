@@ -1,6 +1,6 @@
 # SourceSpool — What is Left to be Done
 
-*Last updated: 9 November 2026. Workspace: `JustinReyes28/sourcespool`.*
+*Last updated: 12 December 2026. Workspace: `JustinReyes28/sourcespool`.*
 
 This document provides a comprehensive inventory of completed milestones, in-progress items, owner-specific actions, and planned future phases.
 
@@ -16,7 +16,7 @@ This document provides a comprehensive inventory of completed milestones, in-pro
 | **Phase 4: Validation & v0.1.0 GitHub Release** | Windows CI, terminal ANSI verification, production captures, v0.1.0 tag & release | **Complete** | [v0.1.0 GitHub Release](https://github.com/JustinReyes28/sourcespool/releases/tag/v0.1.0) published. |
 | **Phase 5: Owner Posting Kit** | v0.1.0 captions, 7 PNG renders, 30s video, posting-kit ZIP | **Complete** (kit delivered) | Actual social posting is owner's responsibility. |
 | **Phase 5.5: Easy Installation & npm Release** | Distributable CLI package, `%LOCALAPPDATA%` managed tools, zero-source launch (`npx sourcespool`), Node 22+ support | **Complete (Published & Verified)** | [npm sourcespool@0.2.1](https://www.npmjs.com/package/sourcespool) & [GitHub Release v0.2.1](https://github.com/JustinReyes28/sourcespool/releases/tag/v0.2.1) are live. |
-| **Phase 6: Android APK Support** | Standalone arm64 APK, Jetpack Compose UI, Room DB, background download engine, Windows interchange | **Planned (Not Started)** | Milestone 6.1 (engine spike, licensing, 16 KB page-size proof). |
+| **Phase 6: Android APK Support** | Standalone arm64 APK, Jetpack Compose UI, Room DB, background download engine, Windows interchange | **In Progress (Milestone 6.1 device test pending)** | Sideload `app-debug.apk` on physical `arm64-v8a` phone (16 KB & `DT_NEEDED` blockers resolved). |
 
 ---
 
@@ -41,12 +41,13 @@ This document provides a comprehensive inventory of completed milestones, in-pro
   - Attached assets: `sourcespool-0.2.1.tgz`, `runtime-fix-SHA256SUMS.txt`.
 
 ### 2.3 Social Captions and Launch Kit
-* **Status**: **Refreshed and Ready**
+* **Status**: **Refreshed and Packaged for v0.2.1**
   - Updated [`docs/launch-kit/README.md`](docs/launch-kit/README.md)
   - Updated [`docs/launch-kit/general.txt`](docs/launch-kit/general.txt)
   - Updated [`docs/launch-kit/x.txt`](docs/launch-kit/x.txt)
   - Updated [`docs/launch-kit/reddit.txt`](docs/launch-kit/reddit.txt)
   - Updated [`docs/launch-kit/linkedin.txt`](docs/launch-kit/linkedin.txt)
+  - Built and verified [`docs/launch-kit/sourcespool-v0.2.1-posting-kit.zip`](docs/launch-kit/sourcespool-v0.2.1-posting-kit.zip) (`397,841` bytes, SHA-256 `bb7c6a7d2852dac82b9a954e105b6f527a99fe9ac42b0ce8932604bce89fe95c`).
   All captions reflect `v0.2.1` and `Node 22 or newer (Node 24 LTS recommended)`.
 
 ---
@@ -56,31 +57,25 @@ This document provides a comprehensive inventory of completed milestones, in-pro
 ### 3.1 Owner Actions (Manual / External)
 1. **Social Media Announcement**:
    - Posting the prepared launch captions and images/video to Reddit (e.g., r/commandline, r/selfhosted), X, and LinkedIn.
-   - Text files and alt text instructions are ready in `docs/launch-kit/`.
+   - Text files, alt text instructions, and the `v0.2.1` ZIP are ready in `docs/launch-kit/`.
 
-### 3.2 Commit Documentation Updates to GitHub (Optional)
-- Uncommitted local documentation changes:
-  - Updated captions in `docs/launch-kit/`.
-  - Pass `safe.directory` in `scripts/package-release.mjs`.
-  - Added roadmap tracker `WHAT-IS-LEFT-TO-BE-DONE.md`.
+### 3.2 Phase 6: Android APK Support (Major Upcoming Phase)
 
-### 3.3 Phase 6: Android APK Support (Major Upcoming Phase)
-
-*Plan Reference: [PLAN-06-Android-Support.md](PLAN-06-Android-Support.md)*  
-*Status: **Planned; Implementation Not Started***
+*Plan Reference: [PLAN-06-Android-Support.md](PLAN-06-Android-Support.md) · Evidence: [docs/android-milestone-6.1.md](docs/android-milestone-6.1.md)*  
+*Status: **In Progress — Static/16 KB/Linker Gates Passing (`audit-apk.py --strict` exit 0); Pending Physical `arm64-v8a` Phone Verification***
 
 Phase 6 delivers an installable, standalone phone app saving video/audio references with offline search and Windows metadata interchange.
 
 #### Milestone 6.1 — Engine Proof & Dependency Selection
-- [ ] Choose and prove the Android yt-dlp/Python + FFmpeg engine (e.g., `youtubedl-android` wrapper).
-- [ ] Resolve GPL-3.0 licensing, notices, and corresponding-source obligations (do not represent a GPL bundle as MIT-only).
-- [ ] Package an Android-compatible JavaScript runtime for yt-dlp EJS requirements.
-- [ ] Verify 16 KB page-size compatibility on arm64 devices.
-- [ ] Prove inspection, download, audio/video merge, hashing, and clean cancellation on a physical phone.
+- [x] Choose the Android yt-dlp/Python + FFmpeg engine (`youtubedl-android 0.18.1` Gradle project scaffolded, 13 JVM unit tests passing, `arm64-v8a` debug APK built at `79,983,389` bytes).
+- [x] Resolve GPL-3.0 licensing, notices, and corresponding-source obligations separately (`android/LICENSE`, `android/THIRD-PARTY-NOTICES.md`; Windows CLI remains MIT).
+- [x] Verify JavaScript runtime & EJS packaging (`libqjs.so` QuickJS present and 16 KB-aligned; `yt-dlp 2025.11.12` bundles `yt_dlp_ejs`).
+- [x] Verify 16 KB page-size compatibility & dynamic linker resolution on `arm64-v8a` (rebuilt `libwebp 1.6.0` with NDK `27.3.13750724` and `-Wl,-z,max-page-size=16384`, bundled `libc++_shared.so` into `libffmpeg.zip.so`, removed 9 broken orphan libs; `audit-apk.py --strict` passes with `247/247` ELFs at `0x4000`, `missingNeededCount = 0`, and `53`/`49` nested symlinks preserved — [`docs/android-milestone-6.1-audit.json`](docs/android-milestone-6.1-audit.json)).
+- [ ] Prove inspection, download, audio/video merge, hashing, and clean cancellation on a physical `arm64-v8a` Android 10+ phone.
 
 #### Milestone 6.2 — Native Library & Android Sharing
-- [ ] Initialize `android/` Gradle project with Kotlin & Jetpack Compose.
-- [ ] Build touch UI: Library/Search, Add/Review, Collections, Details, Settings.
+- [x] Initialize `android/` Gradle project with Kotlin & Jetpack Compose (Milestone 6.1 spike shell initialized; full library UI remains).
+- [ ] Build full touch UI: Library/Search, Add/Review, Collections, Details, Settings.
 - [ ] Implement `ACTION_SEND` intent receiver to accept shared URLs into a review draft.
 - [ ] Integrate Room database for catalogue persistence.
 
